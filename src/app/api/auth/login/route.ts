@@ -67,10 +67,15 @@ export async function POST(req: Request) {
       redirectTo: getRoleDashboardPath(user.role),
     });
 
+    const forwardedProto = req.headers.get("x-forwarded-proto");
+    const isHttps =
+      forwardedProto === "https" ||
+      new URL(req.url).protocol === "https:";
+
     response.cookies.set(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
       sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
+      secure: isHttps,
       path: "/",
       maxAge: 60 * 60 * 12,
     });
