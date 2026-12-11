@@ -124,14 +124,7 @@ export default function ReceptionistDashboard({
           )}
           {errorMsg && <div className="alert alert-error">❌ {errorMsg}</div>}
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-              gap: "20px",
-              marginBottom: "25px",
-            }}
-          >
+          <div className="stats-grid">
             <div
               style={{
                 background: "white",
@@ -194,15 +187,7 @@ export default function ReceptionistDashboard({
             </div>
           </div>
 
-          <div
-            className="split-workspace-grid"
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1.2fr 0.8fr",
-              gap: "25px",
-              alignItems: "start",
-            }}
-          >
+          <div className="split-workspace-grid">
             <div>
               <div className="panel-box">
                 <h2
@@ -218,14 +203,7 @@ export default function ReceptionistDashboard({
                 </h2>
 
                 <form onSubmit={handleRegister}>
-                  <div
-                    className="form-grid"
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "1fr 1fr",
-                      gap: "15px",
-                    }}
-                  >
+                  <div className="form-grid">
                     <div
                       style={{
                         display: "flex",
@@ -356,8 +334,8 @@ export default function ReceptionistDashboard({
                       />
                     </div>
                     <div
+                      className="form-group-full"
                       style={{
-                        gridColumn: "span 2",
                         display: "flex",
                         flexDirection: "column",
                         gap: "5px",

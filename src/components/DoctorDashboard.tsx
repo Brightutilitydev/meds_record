@@ -163,14 +163,7 @@ export default function DoctorDashboard({
           )}
           {errorMsg && <div className="alert alert-error">❌ {errorMsg}</div>}
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: "20px",
-              marginBottom: "30px",
-            }}
-          >
+          <div className="stats-grid" style={{ marginBottom: "30px" }}>
             <div
               style={{
                 background: "#ffffff",

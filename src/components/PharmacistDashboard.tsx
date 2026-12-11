@@ -88,21 +88,7 @@ export default function PharmacistDashboard({
         />
 
         <div className="right-workstation-side">
-          <div
-            className="header-panel"
-            style={{
-              background: "#ffffff",
-              padding: "25px",
-              borderRadius: "12px",
-              border: "1px solid #e2e8f0",
-              marginBottom: "25px",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              gap: "20px",
-              flexWrap: "wrap",
-            }}
-          >
+          <div className="header-panel">
             <div>
               <h1
                 style={{

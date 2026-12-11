@@ -134,15 +134,7 @@ export default function NurseDashboard({
           )}
           {errorMsg && <div className="alert alert-error">❌ {errorMsg}</div>}
 
-          <div
-            className="split-grid"
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1.1fr 0.9fr",
-              gap: "25px",
-              alignItems: "start",
-            }}
-          >
+          <div className="split-grid">
             <div>
               <div className="panel-box">
                 <h2
@@ -586,14 +578,7 @@ export default function NurseDashboard({
                     }}
                   />
 
-                  <div
-                    className="input-group-row"
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "1fr 1fr",
-                      gap: "15px",
-                    }}
-                  >
+                  <div className="input-group-row">
                     <div>
                       <label
                         htmlFor="temperature"

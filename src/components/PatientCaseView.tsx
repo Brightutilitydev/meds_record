@@ -220,21 +220,7 @@ export default function PatientCaseView({
             </Link>
           </div>
 
-          <div
-            className="profile-banner"
-            style={{
-              background: "linear-gradient(135deg, #004781, #076df1)",
-              color: "white",
-              padding: "25px",
-              borderRadius: "12px",
-              marginBottom: "30px",
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-              gap: "20px",
-              alignItems: "center",
-              boxShadow: "0 4px 6px -1px rgba(0,0,0,0.05)",
-            }}
-          >
+          <div className="profile-banner">
             <div>
               <h3
                 style={{
@@ -370,25 +356,8 @@ export default function PatientCaseView({
 
               {latestVitals ? (
                 <>
-                  <div
-                    className="vitals-banner-grid"
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "repeat(4, 1fr)",
-                      gap: "12px",
-                      background: "#f0fdf4",
-                      border: "1px solid #bbf7d0",
-                      padding: "12px",
-                      borderRadius: "8px",
-                      marginBottom: "20px",
-                    }}
-                  >
-                    <div
-                      style={{
-                        textAlign: "center",
-                        borderRight: "1px dashed #bbf7d0",
-                      }}
-                    >
+                  <div className="vitals-banner-grid">
+                    <div className="vitals-metric-box">
                       <label
                         style={{
                           fontSize: "0.72rem",
@@ -413,12 +382,7 @@ export default function PatientCaseView({
                         </span>
                       </div>
                     </div>
-                    <div
-                      style={{
-                        textAlign: "center",
-                        borderRight: "1px dashed #bbf7d0",
-                      }}
-                    >
+                    <div className="vitals-metric-box">
                       <label
                         style={{
                           fontSize: "0.72rem",
@@ -443,12 +407,7 @@ export default function PatientCaseView({
                         </span>
                       </div>
                     </div>
-                    <div
-                      style={{
-                        textAlign: "center",
-                        borderRight: "1px dashed #bbf7d0",
-                      }}
-                    >
+                    <div className="vitals-metric-box">
                       <label
                         style={{
                           fontSize: "0.72rem",
@@ -473,7 +432,7 @@ export default function PatientCaseView({
                         </span>
                       </div>
                     </div>
-                    <div style={{ textAlign: "center" }}>
+                    <div className="vitals-metric-box">
                       <label
                         style={{
                           fontSize: "0.72rem",
@@ -636,14 +595,7 @@ export default function PatientCaseView({
                   💵 Visit Billing &amp; Payment Tracking
                 </div>
 
-                <div
-                  className="payment-inputs"
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "1fr 1fr",
-                    gap: "10px",
-                  }}
-                >
+                <div className="payment-inputs">
                   <div>
                     <label
                       htmlFor="total_amount"
@@ -710,14 +662,7 @@ export default function PatientCaseView({
                   </div>
                 </div>
 
-                <div
-                  className="payment-inputs"
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "1fr 1fr",
-                    gap: "10px",
-                  }}
-                >
+                <div className="payment-inputs">
                   <div>
                     <label
                       htmlFor="payment_method"
@@ -827,14 +772,7 @@ export default function PatientCaseView({
                   }}
                 />
 
-                <div
-                  className="inline-inputs"
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(3, 1fr)",
-                    gap: "10px",
-                  }}
-                >
+                <div className="inline-inputs">
                   <div>
                     <label
                       htmlFor="dosage"
@@ -951,16 +889,7 @@ export default function PatientCaseView({
             </div>
 
             <div className="panel-box">
-              <div
-                style={{
-                  borderBottom: "1px solid #f1f5f9",
-                  paddingBottom: "12px",
-                  marginBottom: "20px",
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
-              >
+              <div className="timeline-header-box">
                 <h2
                   style={{
                     margin: 0,
