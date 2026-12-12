@@ -42,39 +42,14 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        padding: "20px",
-      }}
-    >
-      <div
-        style={{
-          background: "white",
-          padding: "40px",
-          borderRadius: "16px",
-          boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.05)",
-          width: "100%",
-          maxWidth: "420px",
-          border: "1px solid #e2e8f0",
-        }}
-      >
-        <div style={{ textAlign: "center", marginBottom: "25px" }}>
-          <h1 style={{ margin: 0, fontSize: "1.4rem", color: "#4f46e5" }}>
+    <div className="login-page-shell recovery-page-shell">
+      <div className="glass-card-login recovery-card">
+        <div className="recovery-heading">
+          <h1 className="recovery-title">
             🔑 Account Recovery
           </h1>
-          <p
-            style={{
-              margin: "5px 0 0 0",
-              color: "#475569",
-              fontSize: "0.85rem",
-            }}
-          >
-            Update system password registry
+          <p className="subtitle">
+            Reset your account password.
           </p>
         </div>
 
@@ -86,139 +61,53 @@ export default function ForgotPasswordPage() {
         )}
 
         <form onSubmit={handleSubmit} autoComplete="off">
-          <label
-            htmlFor="email"
-            style={{
-              display: "block",
-              fontWeight: 600,
-              marginBottom: "6px",
-              fontSize: "0.85rem",
-              color: "#475569",
-            }}
-          >
-            Confirm Your Registered Email
-          </label>
-          <input
-            type="email"
-            id="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            placeholder="doctor@hospital.com"
-            style={{
-              width: "100%",
-              padding: "11px",
-              border: "1px solid #cbd5e1",
-              borderRadius: "8px",
-              marginBottom: "15px",
-              fontSize: "0.9rem",
-              background: "#f8fafc",
-              color: "#0f172a",
-            }}
-          />
-
-          <label
-            htmlFor="new_password"
-            style={{
-              display: "block",
-              fontWeight: 600,
-              marginBottom: "6px",
-              fontSize: "0.85rem",
-              color: "#475569",
-            }}
-          >
-            New Secure Access Key
-          </label>
-          <input
-            type="password"
-            id="new_password"
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            required
-            placeholder="••••••••"
-            style={{
-              width: "100%",
-              padding: "11px",
-              border: "1px solid #cbd5e1",
-              borderRadius: "8px",
-              marginBottom: "6px",
-              fontSize: "0.9rem",
-              background: "#f8fafc",
-              color: "#0f172a",
-            }}
-          />
-          <div
-            style={{
-              fontSize: "0.78rem",
-              color: "#64748b",
-              marginBottom: "15px",
-              lineHeight: 1.3,
-            }}
-          >
-            Must be at least 8 characters with letters, numbers, and a symbol.
+          <div className="input-group">
+            <label htmlFor="email">Confirm Your Registered Email</label>
+            <input
+              type="email"
+              id="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              placeholder="doctor@hospital.com"
+              autoComplete="email"
+            />
           </div>
 
-          <label
-            htmlFor="confirm_password"
-            style={{
-              display: "block",
-              fontWeight: 600,
-              marginBottom: "6px",
-              fontSize: "0.85rem",
-              color: "#475569",
-            }}
-          >
-            Confirm New Access Key
-          </label>
-          <input
-            type="password"
-            id="confirm_password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            required
-            placeholder="••••••••"
-            style={{
-              width: "100%",
-              padding: "11px",
-              border: "1px solid #cbd5e1",
-              borderRadius: "8px",
-              marginBottom: "15px",
-              fontSize: "0.9rem",
-              background: "#f8fafc",
-              color: "#0f172a",
-            }}
-          />
+          <div className="input-group">
+            <label htmlFor="new_password">New Secure Access Key</label>
+            <input
+              type="password"
+              id="new_password"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              required
+              placeholder="••••••••"
+              autoComplete="new-password"
+            />
+            <p className="recovery-hint">
+              Must be at least 8 characters with letters, numbers, and a symbol.
+            </p>
+          </div>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            style={{
-              background: "#4f46e5",
-              color: "white",
-              border: "none",
-              padding: "12px",
-              borderRadius: "8px",
-              fontWeight: 600,
-              cursor: "pointer",
-              width: "100%",
-              fontSize: "0.95rem",
-              marginBottom: "15px",
-            }}
-          >
+          <div className="input-group">
+            <label htmlFor="confirm_password">Confirm New Access Key</label>
+            <input
+              type="password"
+              id="confirm_password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              required
+              placeholder="••••••••"
+              autoComplete="new-password"
+            />
+          </div>
+
+          <button type="submit" className="btn-portal" disabled={submitting}>
             {submitting ? "Updating..." : "Override Password Registry"}
           </button>
 
-          <Link
-            href="/"
-            style={{
-              display: "block",
-              textAlign: "center",
-              color: "#475569",
-              textDecoration: "none",
-              fontSize: "0.85rem",
-              fontWeight: 500,
-            }}
-          >
+          <Link href="/" className="recovery-return-link">
             ⬅ Return to Login Gateway
           </Link>
         </form>
