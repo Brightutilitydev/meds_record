@@ -1,21 +1,20 @@
 import { NextResponse } from "next/server";
-import { mkdir, writeFile } from "fs/promises";
-import path from "path";
 import {
   getAuthenticatedHeaderUser,
   getRoleDashboardPath,
 } from "@/lib/auth";
-import { query } from "@/lib/db";
+import { query, withTransaction } from "@/lib/db";
 
-const ALLOWED_EXTENSIONS = new Set([
-  "jpg",
-  "jpeg",
-  "png",
-  "gif",
-  "webp",
-  "avif",
-  "bmp",
-]);
+const ALLOWED_CONTENT_TYPES: Record<string, string> = {
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  png: "image/png",
+  gif: "image/gif",
+  webp: "image/webp",
+  avif: "image/avif",
+  bmp: "image/bmp",
+};
+const MAX_PROFILE_PICTURE_SIZE = 5 * 1024 * 1024;
 
 export async function POST(req: Request) {
   const user = await getAuthenticatedHeaderUser();
@@ -36,22 +35,14 @@ export async function POST(req: Request) {
       );
     }
 
-    let profilePicPath: string | null = null;
+    let profilePic: File | null = null;
+    let profilePicContentType: string | null = null;
     const file = formData.get("profile_pic");
 
     if (file instanceof File && file.size > 0) {
       const ext = file.name.split(".").pop()?.toLowerCase() || "";
-      if (ALLOWED_EXTENSIONS.has(ext)) {
-        const fileName = `user_${user.id}_${Date.now()}.${ext}`;
-        const uploadsDir = path.join(process.cwd(), "public", "uploads");
-        await mkdir(uploadsDir, { recursive: true });
-        const arrayBuffer = await file.arrayBuffer();
-        await writeFile(
-          path.join(uploadsDir, fileName),
-          Buffer.from(arrayBuffer)
-        );
-        profilePicPath = `/uploads/${fileName}`;
-      } else {
+      profilePicContentType = ALLOWED_CONTENT_TYPES[ext] || null;
+      if (!profilePicContentType) {
         return NextResponse.json(
           {
             error:
@@ -60,13 +51,46 @@ export async function POST(req: Request) {
           { status: 400 }
         );
       }
+
+      if (file.size > MAX_PROFILE_PICTURE_SIZE) {
+        return NextResponse.json(
+          { error: "Profile pictures must be 5 MB or smaller." },
+          { status: 413 }
+        );
+      }
+
+      profilePic = file;
     }
 
-    if (profilePicPath) {
+    if (profilePic) {
       await query(
-        "UPDATE users SET full_name = $1, profile_pic = $2 WHERE id = $3",
-        [fullName, profilePicPath, user.id]
+        `CREATE TABLE IF NOT EXISTS user_profile_pictures (
+          user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+          image_data BYTEA NOT NULL,
+          content_type VARCHAR(50) NOT NULL,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )`
       );
+
+      await withTransaction(async (client) => {
+        await client.query(
+          `INSERT INTO user_profile_pictures (user_id, image_data, content_type)
+           VALUES ($1, $2, $3)
+           ON CONFLICT (user_id) DO UPDATE
+           SET image_data = EXCLUDED.image_data,
+               content_type = EXCLUDED.content_type,
+               updated_at = NOW()`,
+          [
+            user.id,
+            Buffer.from(await profilePic.arrayBuffer()),
+            profilePicContentType,
+          ]
+        );
+        await client.query(
+          "UPDATE users SET full_name = $1, profile_pic = $2 WHERE id = $3",
+          [fullName, "/api/profile/avatar", user.id]
+        );
+      });
     } else {
       await query("UPDATE users SET full_name = $1 WHERE id = $2", [
         fullName,

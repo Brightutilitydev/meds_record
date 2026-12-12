@@ -6,7 +6,7 @@ This is the Next.js (App Router + TypeScript) conversion of the `meds_record` PH
 
 - `/` — Portal Entry & Staff Sign-In
 - `/forgot-password` — Account Recovery (password reset with strength validation + audit log)
-- `/settings` — Operator Profile & Avatar Upload (`/uploads/...`)
+- `/settings` — Operator Profile & Avatar Upload (profile images stored in PostgreSQL)
 - `/dashboard/receptionist` — New patient admission (`PAT-XXXXXX` MRN generation), returning patient re-queue, and recent admissions
 - `/dashboard/nurse` — Triage waiting queue, returning patient lookup, vitals entry (`blood_pressure`, `temperature`, `pulse_rate`, `weight`), and previous vitals history
 - `/dashboard/doctor` — Active patient registry queue, metrics, patient purge, and SQL backup export (`/api/backup`)

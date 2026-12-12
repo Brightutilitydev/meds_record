@@ -19,6 +19,7 @@ const ALLOWED_IMAGE_EXTENSIONS = new Set([
   "avif",
   "bmp",
 ]);
+const MAX_PROFILE_PICTURE_SIZE = 5 * 1024 * 1024;
 
 export default function SettingsForm({
   initialName,
@@ -231,6 +232,13 @@ export default function SettingsForm({
                   setErrorMsg(
                     "Choose a JPEG, PNG, GIF, WEBP, AVIF, or BMP image."
                   );
+                  return;
+                }
+
+                if (chosen && chosen.size > MAX_PROFILE_PICTURE_SIZE) {
+                  updateSelectedFile(null);
+                  e.target.value = "";
+                  setErrorMsg("Profile pictures must be 5 MB or smaller.");
                   return;
                 }
 
