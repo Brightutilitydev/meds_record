@@ -7,7 +7,15 @@ import {
 } from "@/lib/auth";
 import { query } from "@/lib/db";
 
-const ALLOWED_EXTENSIONS = new Set(["jpg", "jpeg", "png", "webp"]);
+const ALLOWED_EXTENSIONS = new Set([
+  "jpg",
+  "jpeg",
+  "png",
+  "gif",
+  "webp",
+  "avif",
+  "bmp",
+]);
 
 export async function POST(req: Request) {
   const user = await getAuthenticatedHeaderUser();
@@ -45,7 +53,10 @@ export async function POST(req: Request) {
         profilePicPath = `/uploads/${fileName}`;
       } else {
         return NextResponse.json(
-          { error: "Unsupported image format. Use JPG, PNG, or WEBP." },
+          {
+            error:
+              "Unsupported image format. Use JPEG, PNG, GIF, WEBP, AVIF, or BMP.",
+          },
           { status: 400 }
         );
       }

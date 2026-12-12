@@ -2,13 +2,23 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 
 interface SettingsFormProps {
   initialName: string;
   initialAvatar: string;
   dashboardHref: string;
 }
+
+const ALLOWED_IMAGE_EXTENSIONS = new Set([
+  "jpg",
+  "jpeg",
+  "png",
+  "gif",
+  "webp",
+  "avif",
+  "bmp",
+]);
 
 export default function SettingsForm({
   initialName,
@@ -19,17 +29,48 @@ export default function SettingsForm({
   const [fullName, setFullName] = useState(initialName);
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState(initialAvatar);
+  const previewObjectUrl = useRef<string | null>(null);
   const [errorMsg, setErrorMsg] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (previewObjectUrl.current) {
+        URL.revokeObjectURL(previewObjectUrl.current);
+      }
+    };
+  }, []);
+
+  function updateSelectedFile(nextFile: File | null) {
+    if (previewObjectUrl.current) {
+      URL.revokeObjectURL(previewObjectUrl.current);
+      previewObjectUrl.current = null;
+    }
+
+    setFile(nextFile);
+    if (nextFile) {
+      previewObjectUrl.current = URL.createObjectURL(nextFile);
+      setPreviewUrl(previewObjectUrl.current);
+    } else {
+      setPreviewUrl(initialAvatar);
+    }
+  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setErrorMsg("");
+
+    const trimmedName = fullName.trim();
+    if (!trimmedName) {
+      setErrorMsg("Please enter your full name.");
+      return;
+    }
+
     setSubmitting(true);
 
     try {
       const formData = new FormData();
-      formData.append("full_name", fullName);
+      formData.append("full_name", trimmedName);
       if (file) {
         formData.append("profile_pic", file);
       }
@@ -46,8 +87,7 @@ export default function SettingsForm({
         return;
       }
 
-      router.push(data.redirectTo || dashboardHref);
-      router.refresh();
+      router.replace(data.redirectTo || dashboardHref);
     } catch {
       setErrorMsg("Network error while saving profile.");
       setSubmitting(false);
@@ -86,15 +126,15 @@ export default function SettingsForm({
             letterSpacing: "-0.5px",
           }}
         >
-          Update Operator Profile
+          Update your profile
         </h2>
         <p style={{ color: "#94a3b8", fontSize: "0.9rem", marginBottom: "20px" }}>
-          Manage display identity markers inside the system layer.
+          Update your name and profile picture.
         </p>
 
         <img
           src={previewUrl}
-          alt="Profile Picture"
+          alt="Profile picture preview"
           style={{
             width: "110px",
             height: "110px",
@@ -107,7 +147,11 @@ export default function SettingsForm({
           }}
         />
 
-        {errorMsg && <div className="alert alert-error">❌ {errorMsg}</div>}
+        {errorMsg && (
+          <div className="alert alert-error" role="alert">
+            {errorMsg}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit}>
           <div
@@ -134,7 +178,10 @@ export default function SettingsForm({
               type="text"
               id="full_name"
               value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
+              onChange={(e) => {
+                setFullName(e.target.value);
+                setErrorMsg("");
+              }}
               placeholder="e.g. Nurse Chioma Adebayo"
               required
               style={{
@@ -166,18 +213,29 @@ export default function SettingsForm({
                 letterSpacing: "0.5px",
               }}
             >
-              Upload Profile Picture (JPG, PNG)
+              Profile picture (JPEG, PNG, GIF, WEBP, AVIF, or BMP)
             </label>
             <input
               type="file"
               id="profile_pic"
-              accept="image/*"
+              accept=".jpg,.jpeg,.png,.gif,.webp,.avif,.bmp,image/jpeg,image/png,image/gif,image/webp,image/avif,image/bmp"
               onChange={(e) => {
                 const chosen = e.target.files?.[0] || null;
-                setFile(chosen);
-                if (chosen) {
-                  setPreviewUrl(URL.createObjectURL(chosen));
+                const extension = chosen?.name.split(".").pop()?.toLowerCase();
+                if (
+                  chosen &&
+                  (!extension || !ALLOWED_IMAGE_EXTENSIONS.has(extension))
+                ) {
+                  updateSelectedFile(null);
+                  e.target.value = "";
+                  setErrorMsg(
+                    "Choose a JPEG, PNG, GIF, WEBP, AVIF, or BMP image."
+                  );
+                  return;
                 }
+
+                updateSelectedFile(chosen);
+                setErrorMsg("");
               }}
               style={{
                 padding: "12px",
@@ -206,7 +264,7 @@ export default function SettingsForm({
               marginTop: "10px",
             }}
           >
-            {submitting ? "Saving..." : "Commit Profile Changes 💾"}
+            {submitting ? "Saving..." : "Save profile"}
           </button>
         </form>
 
